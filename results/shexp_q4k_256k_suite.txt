@@ -1,0 +1,11 @@
+=== SUITE (shexp_q4k_256k, 2 runs) ===
+{"tag": "shexp_q4k_256k", "run": 0, "passed": "5/7", "avg": 48.82, "code": 59.4, "tasks": {"jp_fact_json": [true, 38.6], "jp_keigo": [false, 31.7], "jp_logic_puzzle": [false, 45.9], "jp_math_reasoning": [true, 59.6], "code_bugfix_3bugs": [true, 59.4], "ctx_cache_turn1_cold": [true, 46.2], "ctx_cache_turn2_warm": [true, 70.9]}}
+{"tag": "shexp_q4k_256k", "run": 1, "passed": "5/7", "avg": 56.55, "code": 54.1, "tasks": {"jp_fact_json": [true, 54.4], "jp_keigo": [true, 57.0], "jp_logic_puzzle": [false, 53.0], "jp_math_reasoning": [true, 58.5], "code_bugfix_3bugs": [false, 54.1], "ctx_cache_turn1_cold": [true, 59.0], "ctx_cache_turn2_warm": [true, 57.4]}}
+done
+
+
+=== PREFILL PROBE ===
+chars=  4000 prompt_n= 1469 cache_n=   0    7.3s  ->  200.5 tok/s  (wall 7.4s)
+chars= 24000 prompt_n= 8151 cache_n=   0   24.8s  ->  328.3 tok/s  (wall 25.2s)
+
+

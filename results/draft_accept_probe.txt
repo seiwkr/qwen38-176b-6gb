@@ -1,0 +1,12 @@
+T=0.0 write  tokens= 400 drafts= 161 accepted= 138 rate=0.86 tok/s=36.2
+T=0.0 math   tokens= 400 drafts= 379 accepted= 364 rate=0.96 tok/s=77.2
+T=0.0 code   tokens= 400 drafts= 316 accepted= 264 rate=0.84 tok/s=39.0
+T=0.0 logic  tokens= 400 drafts= 408 accepted= 255 rate=0.62 tok/s=45.0
+T=0.0 plan   tokens= 400 drafts= 239 accepted= 188 rate=0.79 tok/s=42.0
+T=0.0 ALL drafts=1503 accepted=1209 acceptance per draft token=0.804  drafts per output token=0.75  mean tok/s=47.9
+T=0.5 write  tokens= 400 drafts= 204 accepted= 138 rate=0.68 tok/s=40.2
+T=0.5 math   tokens= 152 drafts= 111 accepted=  95 rate=0.86 tok/s=49.3
+T=0.5 code   tokens= 400 drafts= 334 accepted= 243 rate=0.73 tok/s=44.9
+T=0.5 logic  tokens= 400 drafts= 297 accepted= 198 rate=0.67 tok/s=47.0
+T=0.5 plan   tokens= 400 drafts= 231 accepted= 177 rate=0.77 tok/s=36.8
+T=0.5 ALL drafts=1177 accepted=851 acceptance per draft token=0.723  drafts per output token=0.67  mean tok/s=43.6

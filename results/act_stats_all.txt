@@ -1,0 +1,2 @@
+[act-stats] layer   calls   top10%  top20%  top30%  top50%  <5%max  <10%max (energy share / neuron share)
+[act-stats]   ALL   96000  0.7367  0.8655  0.9296  0.9832  0.5748  0.7690

@@ -1,0 +1,13 @@
+=== SUITE (hcq4_256k_res512, 4 runs) ===
+{"tag": "hcq4_256k_res512", "run": 0, "passed": "7/7", "avg": 49.28, "code": 57.8, "tasks": {"jp_fact_json": [true, 31.2], "jp_keigo": [true, 46.8], "jp_logic_puzzle": [true, 45.3], "jp_math_reasoning": [true, 58.1], "code_bugfix_3bugs": [true, 57.8], "ctx_cache_turn1_cold": [true, 55.9], "ctx_cache_turn2_warm": [true, 58.4]}}
+{"tag": "hcq4_256k_res512", "run": 1, "passed": "7/7", "avg": 53.13, "code": 48.9, "tasks": {"jp_fact_json": [true, 46.7], "jp_keigo": [true, 51.3], "jp_logic_puzzle": [true, 80.8], "jp_math_reasoning": [true, 51.0], "code_bugfix_3bugs": [true, 48.9], "ctx_cache_turn1_cold": [true, 44.8], "ctx_cache_turn2_warm": [true, 44.2]}}
+{"tag": "hcq4_256k_res512", "run": 2, "passed": "7/7", "avg": 51.42, "code": 61.3, "tasks": {"jp_fact_json": [true, 49.3], "jp_keigo": [true, 50.9], "jp_logic_puzzle": [true, 62.1], "jp_math_reasoning": [true, 49.0], "code_bugfix_3bugs": [true, 61.3], "ctx_cache_turn1_cold": [true, 46.6], "ctx_cache_turn2_warm": [true, 50.6]}}
+{"tag": "hcq4_256k_res512", "run": 3, "passed": "7/7", "avg": 54.25, "code": 61.8, "tasks": {"jp_fact_json": [true, 50.2], "jp_keigo": [true, 44.3], "jp_logic_puzzle": [true, 66.6], "jp_math_reasoning": [true, 53.6], "code_bugfix_3bugs": [true, 61.8], "ctx_cache_turn1_cold": [true, 56.7], "ctx_cache_turn2_warm": [true, 54.1]}}
+done
+
+
+=== PREFILL PROBE ===
+chars=  4000 prompt_n= 1469 cache_n=   0    6.8s  ->  216.7 tok/s  (wall 7.1s)
+chars= 24000 prompt_n= 8151 cache_n=   0   26.2s  ->  311.0 tok/s  (wall 26.3s)
+
+

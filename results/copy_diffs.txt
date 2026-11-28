@@ -1,0 +1,12 @@
+=== measure_speed.py 21:46:26
+--- expected
++++ got
+@@ -72 +72 @@
+-    ap.add_argument("--sizes", type=int, nargs="+", default=[200, 1000, 4000], help="approximate prompt sizes in tokens")
++    ap.add_argument("--sizes", type=int, nargs="+", default=[201, 1000, 4000], help="approximate prompt sizes in tokens")
+=== measure_speed.py 21:48:44
+--- expected
++++ got
+@@ -72 +72 @@
+-    ap.add_argument("--sizes", type=int, nargs="+", default=[200, 1000, 4000], help="approximate prompt sizes in tokens")
++    ap.add_argument("--sizes", type=int, nargs="+", default=[201, 1000, 4000], help="approximate prompt sizes in tokens")

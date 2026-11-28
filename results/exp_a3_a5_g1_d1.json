@@ -1,0 +1,68 @@
+{
+  "G1_sampler": {
+    "T0.6_pp0.0": {
+      "loop_rate": "0/6",
+      "stop_rate": "3/6",
+      "avg_tps": 36.5
+    },
+    "T0.6_pp0.5": {
+      "loop_rate": "0/6",
+      "stop_rate": "2/6",
+      "avg_tps": 42.4
+    },
+    "T0.6_pp1.0": {
+      "loop_rate": "0/6",
+      "stop_rate": "2/6",
+      "avg_tps": 41.9
+    },
+    "T0.0_pp0.0": {
+      "loop_rate": "0/6",
+      "stop_rate": "1/6",
+      "avg_tps": 46.6
+    }
+  },
+  "A3_persistent_corpus": {
+    "cold_tps": 40.8,
+    "cold_ct": 200,
+    "corpus_lookup_tps": 27.8,
+    "corpus_lookup_ct": 200,
+    "speedup": 0.68
+  },
+  "D1_multilingual": {
+    "ko": {
+      "ok": true,
+      "tps": 17.5,
+      "sample": "이 인사는 상대방에게 인사하며, 그날의 날씨가 좋다는 것을 언급하는 표현입니다."
+    },
+    "fr": {
+      "ok": true,
+      "tps": 24.1,
+      "sample": "L'intelligence artificielle est la simulation de processus cognitifs humains par"
+    },
+    "de": {
+      "ok": true,
+      "tps": 31.5,
+      "sample": "Photosynthese ist der Prozess, bei dem Pflanzen, Algen und bestimmte Bakterien L"
+    }
+  },
+  "A5_workload_profile": {
+    "code_tps": [
+      49.9,
+      51.5
+    ],
+    "jp_tps": [
+      38.0,
+      45.3
+    ]
+  },
+  "A5_coder_profile": {
+    "code_tps": [
+      52.1,
+      61.9
+    ],
+    "jp_tps": [
+      41.1,
+      46.0
+    ]
+  }
+}

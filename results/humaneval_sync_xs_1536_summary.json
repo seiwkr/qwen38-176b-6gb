@@ -1,0 +1,79 @@
+{
+  "benchmark": "HumanEval",
+  "model": "qwen3.8-flash-next-sync-xs",
+  "temperature": 0.0,
+  "max_tokens": 1536,
+  "total": 164,
+  "passed": 148,
+  "pass_at_1_pct": 90.24,
+  "total_completion_tokens": 145483,
+  "total_api_seconds": 3343.0,
+  "avg_tok_per_s": 43.52,
+  "wall_seconds": 3391.0,
+  "failed_tasks": [
+    {
+      "task_id": "HumanEval/32",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/39",
+      "status": "AssertionError"
+    },
+    {
+      "task_id": "HumanEval/65",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/76",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/77",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/102",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/108",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/109",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/113",
+      "status": "IndexError: Replacement index 1 out of range for positional args tuple"
+    },
+    {
+      "task_id": "HumanEval/128",
+      "status": "AssertionError"
+    },
+    {
+      "task_id": "HumanEval/129",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/130",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/132",
+      "status": "AssertionError"
+    },
+    {
+      "task_id": "HumanEval/140",
+      "status": "AssertionError: This prints if this assert fails 3 (good for debugging!)"
+    },
+    {
+      "task_id": "HumanEval/145",
+      "status": "SyntaxError: invalid syntax"
+    },
+    {
+      "task_id": "HumanEval/153",
+      "status": "AssertionError"
+    }
+  ]
+}

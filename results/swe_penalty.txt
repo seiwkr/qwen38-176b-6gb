@@ -1,0 +1,33 @@
+=== mode=think extra={} ===
+prompt 2203 tok in 39.7s (56 tok/s); generated 1500 tok in 23.6s (63 tok/s)
+F2P test_zero: PASS
+P2P ok: 33
+{"instance": "sympy__sympy-20212", "applied_blocks": 1, "F2P": true, "P2P": true, "resolved": true, "llm_s": 63.4, "test_s": 7.2, "total_s": 70.6, "thinking": true}
+=== mode=think extra={"frequency_penalty":0.3} ===
+prompt 5 tok in 9.7s (0 tok/s); generated 1500 tok in 18.4s (81 tok/s)
+P2P ok: 33
+{"instance": "sympy__sympy-20212", "applied_blocks": 6, "F2P": false, "P2P": true, "resolved": false, "llm_s": 28.1, "test_s": 6.4, "total_s": 34.5, "thinking": true}
+=== mode=think extra={"presence_penalty":0.6} ===
+prompt 5 tok in 0.6s (9 tok/s); generated 1500 tok in 27.4s (54 tok/s)
+P2P ok: 33
+{"instance": "sympy__sympy-20212", "applied_blocks": 1, "F2P": false, "P2P": true, "resolved": false, "llm_s": 28.0, "test_s": 6.7, "total_s": 34.7, "thinking": true}
+=== mode=think extra={"repetition_penalty":1.1} ===
+prompt 5 tok in 10.7s (0 tok/s); generated 1500 tok in 28.8s (52 tok/s)
+P2P ok: 33
+{"instance": "sympy__sympy-20212", "applied_blocks": 0, "F2P": false, "P2P": true, "resolved": false, "llm_s": 39.5, "test_s": 6.6, "total_s": 46.1, "thinking": true}
+=== mode=nothink extra={} ===
+prompt 2163 tok in 21.6s (100 tok/s); generated 500 tok in 8.1s (62 tok/s)
+P2P ok: 33
+{"instance": "sympy__sympy-20212", "applied_blocks": 0, "F2P": false, "P2P": true, "resolved": false, "llm_s": 29.7, "test_s": 6.6, "total_s": 36.4, "thinking": false}
+=== mode=nothink extra={"frequency_penalty":0.3} ===
+prompt 7 tok in 0.6s (12 tok/s); generated 500 tok in 7.3s (69 tok/s)
+P2P ok: 33
+{"instance": "sympy__sympy-20212", "applied_blocks": 0, "F2P": false, "P2P": true, "resolved": false, "llm_s": 8.1, "test_s": 6.4, "total_s": 14.4, "thinking": false}
+=== mode=nothink extra={"presence_penalty":0.6} ===
+prompt 7 tok in 0.4s (18 tok/s); generated 500 tok in 11.8s (42 tok/s)
+P2P ok: 33
+{"instance": "sympy__sympy-20212", "applied_blocks": 0, "F2P": false, "P2P": true, "resolved": false, "llm_s": 12.2, "test_s": 7.0, "total_s": 19.2, "thinking": false}
+=== mode=nothink extra={"repetition_penalty":1.1} ===
+prompt 7 tok in 0.4s (19 tok/s); generated 500 tok in 5.4s (92 tok/s)
+P2P ok: 33
+{"instance": "sympy__sympy-20212", "applied_blocks": 0, "F2P": false, "P2P": true, "resolved": false, "llm_s": 5.8, "test_s": 5.8, "total_s": 11.7, "thinking": false}

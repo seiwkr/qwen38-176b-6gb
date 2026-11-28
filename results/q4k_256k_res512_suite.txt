@@ -1,0 +1,10 @@
+=== SUITE (q4k_256k_res512, 1 runs) ===
+{"tag": "q4k_256k_res512", "run": 0, "passed": "7/7", "avg": 54.68, "code": 47.8, "tasks": {"jp_fact_json": [true, 39.0], "jp_keigo": [true, 44.6], "jp_logic_puzzle": [true, 84.0], "jp_math_reasoning": [true, 40.6], "code_bugfix_3bugs": [true, 47.8], "ctx_cache_turn1_cold": [true, 60.8], "ctx_cache_turn2_warm": [true, 59.1]}}
+done
+
+
+=== PREFILL PROBE ===
+chars=  4000 prompt_n= 1469 cache_n=   0   14.8s  ->   99.2 tok/s  (wall 14.9s)
+chars= 24000 prompt_n= 8151 cache_n=   0   80.4s  ->  101.3 tok/s  (wall 80.5s)
+
+

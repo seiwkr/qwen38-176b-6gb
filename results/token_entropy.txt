@@ -1,0 +1,5 @@
+math no logprobs
+logic no logprobs
+code no logprobs
+jp no logprobs
+plan no logprobs

@@ -1,0 +1,61 @@
+{
+  "model": "strata/qwen3.8-flash-next-sync-xs",
+  "small_model": "strata/qwen3.8-flash-next-sync-xs",
+  "enabled_providers": [
+    "strata"
+  ],
+  "autoupdate": false,
+  "share": "disabled",
+  "tui": {
+    "theme": "system"
+  },
+  "session": {
+    "thinking": "show"
+  },
+  "compaction": {
+    "auto": true
+  },
+  "permission": {
+    "webfetch": "ask"
+  },
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": [
+        "npx.cmd",
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless",
+        "--isolated"
+      ],
+      "enabled": true
+    }
+  },
+  "provider": {
+    "strata": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strata (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen3.8-flash-next-sync-xs": {
+          "name": "Qwen3.8-Flash-Next Sync-XS (local)",
+          "tool_call": true,
+          "reasoning": false,
+          "limit": {
+            "context": 65536,
+            "input": 57344,
+            "output": 8192
+          },
+          "options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

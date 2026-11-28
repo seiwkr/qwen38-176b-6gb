@@ -1,0 +1,22 @@
+=== mode=think maxtok=4000 run=1 ===
+prompt 2203 tok in 61.3s (36 tok/s); generated 4000 tok in 88.3s (45 tok/s)
+F2P test_zero: PASS
+{"instance": "sympy__sympy-20212", "applied_blocks": 11, "F2P": true, "P2P": true, "resolved": true, "llm_s": 149.7, "test_s": 6.5, "total_s": 156.2, "thinking": true}
+=== mode=think maxtok=4000 run=2 ===
+prompt 5 tok in 0.6s (8 tok/s); generated 4000 tok in 69.4s (57 tok/s)
+F2P test_zero: PASS
+{"instance": "sympy__sympy-20212", "applied_blocks": 9, "F2P": true, "P2P": true, "resolved": true, "llm_s": 70.2, "test_s": 6.8, "total_s": 77.1, "thinking": true}
+=== mode=think maxtok=4000 run=3 ===
+prompt 5 tok in 28.9s (0 tok/s); generated 3089 tok in 65.3s (47 tok/s)
+F2P test_zero: PASS
+{"instance": "sympy__sympy-20212", "applied_blocks": 1, "F2P": true, "P2P": true, "resolved": true, "llm_s": 94.3, "test_s": 6.1, "total_s": 100.4, "thinking": true}
+=== mode=nothink maxtok=1500 run=1 ===
+prompt 2163 tok in 20.8s (104 tok/s); generated 1500 tok in 37.0s (40 tok/s)
+{"instance": "sympy__sympy-20212", "applied_blocks": 0, "F2P": false, "P2P": true, "resolved": false, "llm_s": 57.9, "test_s": 6.1, "total_s": 63.9, "thinking": false}
+=== mode=nothink maxtok=1500 run=2 ===
+prompt 7 tok in 0.4s (18 tok/s); generated 1500 tok in 39.3s (38 tok/s)
+{"instance": "sympy__sympy-20212", "applied_blocks": 0, "F2P": false, "P2P": true, "resolved": false, "llm_s": 39.7, "test_s": 6.8, "total_s": 46.5, "thinking": false}
+=== mode=nothink maxtok=1500 run=3 ===
+prompt 7 tok in 0.5s (14 tok/s); generated 234 tok in 5.6s (42 tok/s)
+F2P test_zero: PASS
+{"instance": "sympy__sympy-20212", "applied_blocks": 1, "F2P": true, "P2P": true, "resolved": true, "llm_s": 6.3, "test_s": 6.3, "total_s": 12.6, "thinking": false}

@@ -1,0 +1,13 @@
+=== SUITE (q4k_256k_auto, 4 runs) ===
+{"tag": "q4k_256k_auto", "run": 0, "passed": "7/7", "avg": 47.07, "code": 43.4, "tasks": {"jp_fact_json": [true, 38.9], "jp_keigo": [true, 47.3], "jp_logic_puzzle": [true, 43.2], "jp_math_reasoning": [true, 50.8], "code_bugfix_3bugs": [true, 43.4], "ctx_cache_turn1_cold": [true, 39.9], "ctx_cache_turn2_warm": [true, 62.3]}}
+{"tag": "q4k_256k_auto", "run": 1, "passed": "7/7", "avg": 40.6, "code": 48.9, "tasks": {"jp_fact_json": [true, 36.5], "jp_keigo": [true, 34.8], "jp_logic_puzzle": [true, 33.1], "jp_math_reasoning": [true, 30.9], "code_bugfix_3bugs": [true, 48.9], "ctx_cache_turn1_cold": [true, 43.8], "ctx_cache_turn2_warm": [true, 64.5]}}
+{"tag": "q4k_256k_auto", "run": 2, "passed": "7/7", "avg": 42.87, "code": 51.3, "tasks": {"jp_fact_json": [true, 43.0], "jp_keigo": [true, 45.4], "jp_logic_puzzle": [true, 35.0], "jp_math_reasoning": [true, 39.0], "code_bugfix_3bugs": [true, 51.3], "ctx_cache_turn1_cold": [true, 49.5], "ctx_cache_turn2_warm": [true, 45.3]}}
+{"tag": "q4k_256k_auto", "run": 3, "passed": "7/7", "avg": 46.63, "code": 49.2, "tasks": {"jp_fact_json": [true, 40.6], "jp_keigo": [true, 42.7], "jp_logic_puzzle": [true, 39.0], "jp_math_reasoning": [true, 42.0], "code_bugfix_3bugs": [true, 49.2], "ctx_cache_turn1_cold": [true, 58.7], "ctx_cache_turn2_warm": [true, 56.8]}}
+done
+
+
+=== PREFILL PROBE ===
+chars=  4000 prompt_n= 1469 cache_n=   0   15.9s  ->   92.3 tok/s  (wall 16.0s)
+chars= 24000 prompt_n= 8151 cache_n=   0   86.8s  ->   93.9 tok/s  (wall 86.9s)
+
+

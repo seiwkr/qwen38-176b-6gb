@@ -1,0 +1,16 @@
+=== think stream run=1 ===
+streamed 3105 chunks (~tokens) in 141.5s (first token after 26.2s); cut at first complete block: True; thinking chars 9282
+F2P test_zero: PASS
+{"instance": "sympy__sympy-20212", "applied_blocks": 1, "F2P": true, "P2P": true, "resolved": true, "llm_s": 141.5, "test_s": 6.4, "total_s": 147.8, "thinking": true}
+=== think stream run=2 ===
+streamed 3073 chunks (~tokens) in 97.2s (first token after 0.7s); cut at first complete block: True; thinking chars 8829
+F2P test_zero: PASS
+{"instance": "sympy__sympy-20212", "applied_blocks": 1, "F2P": true, "P2P": true, "resolved": true, "llm_s": 97.2, "test_s": 6.4, "total_s": 103.5, "thinking": true}
+=== think stream run=3 ===
+streamed 3073 chunks (~tokens) in 96.3s (first token after 0.6s); cut at first complete block: True; thinking chars 8875
+F2P test_zero: PASS
+{"instance": "sympy__sympy-20212", "applied_blocks": 1, "F2P": true, "P2P": true, "resolved": true, "llm_s": 96.3, "test_s": 7.2, "total_s": 103.5, "thinking": true}
+=== think stream run=4 ===
+streamed 3229 chunks (~tokens) in 67.9s (first token after 0.5s); cut at first complete block: True; thinking chars 11211
+F2P test_zero: PASS
+{"instance": "sympy__sympy-20212", "applied_blocks": 1, "F2P": true, "P2P": true, "resolved": true, "llm_s": 67.9, "test_s": 10.5, "total_s": 78.4, "thinking": true}

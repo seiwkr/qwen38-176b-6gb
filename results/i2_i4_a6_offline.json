@@ -1,0 +1,55 @@
+{
+  "draft_vocab_coverage": 0.9724343419075012,
+  "probes": {
+    "I2a_think_vs_answer": {
+      "auc": 0.8149,
+      "acc": 0.7508,
+      "tpr": 0.6949,
+      "fpr": 0.2162,
+      "n_tr": 35000,
+      "n_te": 20000,
+      "pos_te": 7423
+    },
+    "I2d_think_end_within_8t": {
+      "auc": 0.9174,
+      "acc": 0.991,
+      "tpr": 0.7009,
+      "fpr": 0.0074,
+      "n_tr": 35000,
+      "n_te": 20000,
+      "pos_te": 107
+    },
+    "I2b_repetition_loop_4gram": {
+      "auc": 0.7455,
+      "acc": 0.8432,
+      "tpr": 0.8648,
+      "fpr": 0.5618,
+      "n_tr": 35000,
+      "n_te": 20000,
+      "pos_te": 18989
+    },
+    "I2c_edit_block_complete": {
+      "auc": 0.837,
+      "acc": 0.8426,
+      "tpr": 0.6936,
+      "fpr": 0.1047,
+      "n_tr": 35000,
+      "n_te": 20000,
+      "pos_te": 5232
+    },
+    "I4_lookahead_edit_within_16t": {
+      "auc": 0.9814,
+      "acc": 0.9703,
+      "tpr": 0.882,
+      "fpr": 0.0289,
+      "n_tr": 35000,
+      "n_te": 20000,
+      "pos_te": 178
+    },
+    "I2a_domain_code_vs_other": {
+      "auc": 0.9999,
+      "acc": 0.9827
+    }
+  },
+  "elapsed_s": 17.2
+}

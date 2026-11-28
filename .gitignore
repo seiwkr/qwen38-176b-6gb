@@ -1,0 +1,64 @@
+# Model weights and engine packs (large)
+*.gguf
+*.safetensors
+*.pack
+models/
+models_160e/
+strata_data_160e/
+sync_strata_lab/models/
+sync_strata_lab/zips/
+# Vendor engine binaries and bundled runtime (re-installable)
+sync_strata_lab/engine/
+*.exe
+*.dll
+*.zip
+*.dmp
+# Nested repository with its own git history
+Qwen3.x-Pruning-Pipeline/
+# Runtime output
+*.log
+conversation-spill/
+__pycache__/
+*.pyc
+sync_strata_lab/sweep_*.config.json
+sync_strata_lab/sync_xs_6gb_serve_config.json
+logs/
+# Written by the engine and the launcher on every start
+sync_strata_lab/sync_xs_6gb_config.json
+sync_strata_lab/pcie-share.json
+# Engine fork source (its own git repo; the diff is kept in patches/) and its rebuilt binaries
+engine_src/
+sync_strata_lab/engine_patched/
+# Regenerable routing traces (rebuild with scripts/build_workload_profile.py)
+results/trace_parts/
+results/routing_workload.snap.bin
+results/routing_workload_merged.bin
+results/*.log
+results/**/*.log
+results/*.enginelog.txt
+sync_strata_lab/sync_xs_fast_serve_config.json
+sync_strata_lab/sync_xs_f3_test_config.json
+sync_strata_lab/sync_xs_pf200_config.json
+sync_strata_lab/sync_xs_256k_pf_config.json
+sync_strata_lab/sync_xs_dense_iq4nl_256k.json
+sync_strata_lab/sync_xs_dense_q4k_256k.json
+sync_strata_lab/sync_xs_ultimate_256k.json
+sync_strata_lab/dense_nq_6gb/
+sync_strata_lab/dense_nq_q4k/
+sync_strata_lab/dense_nq_mid_q3k/
+scripts/_inspect_2swe.py
+# BF16 reference weights and large activation / hidden-state dumps (hundreds of MB to 335 GiB)
+models_orig/
+data/xdump/
+data/hdump/
+data/mtp-bf16/
+data/selfgen/
+# SWE-bench Lite dataset, shallow repo checkouts, and vendored test libs
+data/swebench/
+
+data/HumanEval.jsonl.gz
+# Local SQLite memory DB and personal launcher scripts
+*.db
+*.sqlite
+*.sqlite3
+start - my.bat

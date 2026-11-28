@@ -1,0 +1,11 @@
+=== SUITE (head_q3k_256k, 2 runs) ===
+{"tag": "head_q3k_256k", "run": 0, "passed": "4/7", "avg": 59.45, "code": 60.8, "tasks": {"jp_fact_json": [true, 35.6], "jp_keigo": [true, 39.2], "jp_logic_puzzle": [false, 45.6], "jp_math_reasoning": [true, 52.6], "code_bugfix_3bugs": [true, 60.8], "ctx_cache_turn1_cold": [false, 74.6], "ctx_cache_turn2_warm": [false, 109.1]}}
+{"tag": "head_q3k_256k", "run": 1, "passed": "5/7", "avg": 46.85, "code": 69.2, "tasks": {"jp_fact_json": [true, 28.8], "jp_keigo": [true, 40.2], "jp_logic_puzzle": [false, 40.8], "jp_math_reasoning": [false, 50.5], "code_bugfix_3bugs": [true, 69.2], "ctx_cache_turn1_cold": [true, 55.9], "ctx_cache_turn2_warm": [true, 64.9]}}
+done
+
+
+=== PREFILL PROBE ===
+chars=  4000 prompt_n= 1469 cache_n=   0    6.5s  ->  225.3 tok/s  (wall 6.6s)
+chars= 24000 prompt_n= 8151 cache_n=   0   24.9s  ->  327.5 tok/s  (wall 25.0s)
+
+

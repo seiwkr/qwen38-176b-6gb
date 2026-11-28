@@ -1,0 +1,41 @@
+# Local Sync-XS LLM served by start.bat (http://127.0.0.1:8080/v1)
+# Use with CODEX_HOME=<dir containing this file as config.toml> or copy under [profiles.local] in ~/.codex/config.toml
+model = "qwen3.8-flash-next-sync-xs"
+model_provider = "strata"
+model_context_window = 32768
+model_auto_compact_token_limit = 20000
+model_reasoning_effort = "low"
+model_reasoning_summary = "auto"
+# Keep the prompt small enough for a 32K local window: no apps, plugins, browser / computer use or MCP tools.
+approvals_reviewer = "user"
+# Nothing but model requests should leave the PC: no analytics, feedback upload, update check or web search.
+check_for_update_on_startup = false
+web_search = "disabled"
+
+[model_providers.strata]
+name = "Strata (local)"
+base_url = "http://127.0.0.1:8080/v1"
+wire_api = "responses"
+stream_idle_timeout_ms = 600000
+
+[features]
+apps = false
+plugins = false
+browser_use = false
+browser_use_external = false
+computer_use = false
+image_generation = false
+multi_agent = false
+goals = false
+tool_suggest = false
+guardian_approval = false
+skill_search = false
+
+[mcp_servers.node_repl]
+enabled = false
+
+[analytics]
+enabled = false
+
+[feedback]
+enabled = false

@@ -1,0 +1,4 @@
+T0                     loops 7/16  hit max_tokens 15/16  mean tokens 550  (202s)
+T0.6/p0.95             loops 0/16  hit max_tokens 12/16  mean tokens 517  (243s)
+T0.6/p0.95+pres0.5     loops 0/16  hit max_tokens 12/16  mean tokens 476  (229s)
+T1.0/p0.95             loops 0/16  hit max_tokens 12/16  mean tokens 504  (230s)

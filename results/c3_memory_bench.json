@@ -1,0 +1,26 @@
+{
+  "index_100_facts_ms": 1.33,
+  "arms": {
+    "no_mem": {
+      "recall": "0/6"
+    },
+    "kv_all100": {
+      "direct": "10/10",
+      "paraphrase": "10/10",
+      "total": "20/20",
+      "prompt_tokens": 3076,
+      "cold_prefill_s": 27.13,
+      "warm_prefill_mean_s": 0.57
+    },
+    "rag_top3": {
+      "direct": "10/10",
+      "paraphrase": "10/10",
+      "total": "20/20",
+      "mean_prompt_tokens": 135.0,
+      "mean_prefill_s": 2.0
+    },
+    "rag_deletion_check": {
+      "leaked_after_delete": "0/5"
+    }
+  }
+}

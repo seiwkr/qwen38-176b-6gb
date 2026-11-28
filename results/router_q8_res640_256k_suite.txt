@@ -1,0 +1,13 @@
+=== SUITE (router_q8_res640_256k, 4 runs) ===
+{"tag": "router_q8_res640_256k", "run": 0, "passed": "5/7", "avg": 39.17, "code": 45.7, "tasks": {"jp_fact_json": [true, 26.4], "jp_keigo": [false, 36.0], "jp_logic_puzzle": [true, 32.3], "jp_math_reasoning": [true, 41.3], "code_bugfix_3bugs": [false, 45.7], "ctx_cache_turn1_cold": [true, 40.7], "ctx_cache_turn2_warm": [true, 58.3]}}
+{"tag": "router_q8_res640_256k", "run": 1, "passed": "6/7", "avg": 51.1, "code": 68.0, "tasks": {"jp_fact_json": [true, 44.9], "jp_keigo": [true, 54.8], "jp_logic_puzzle": [true, 47.4], "jp_math_reasoning": [true, 49.1], "code_bugfix_3bugs": [true, 68.0], "ctx_cache_turn1_cold": [true, 52.2], "ctx_cache_turn2_warm": [false, 58.2]}}
+{"tag": "router_q8_res640_256k", "run": 2, "passed": "7/7", "avg": 54.92, "code": 71.0, "tasks": {"jp_fact_json": [true, 55.1], "jp_keigo": [true, 54.6], "jp_logic_puzzle": [true, 75.2], "jp_math_reasoning": [true, 44.7], "code_bugfix_3bugs": [true, 71.0], "ctx_cache_turn1_cold": [true, 46.5], "ctx_cache_turn2_warm": [true, 53.4]}}
+{"tag": "router_q8_res640_256k", "run": 3, "passed": "7/7", "avg": 52.27, "code": 48.7, "tasks": {"jp_fact_json": [true, 50.1], "jp_keigo": [true, 58.6], "jp_logic_puzzle": [true, 52.3], "jp_math_reasoning": [true, 48.4], "code_bugfix_3bugs": [true, 48.7], "ctx_cache_turn1_cold": [true, 49.1], "ctx_cache_turn2_warm": [true, 55.1]}}
+done
+
+
+=== PREFILL PROBE ===
+chars=  4000 prompt_n= 1469 cache_n=   0    6.4s  ->  228.6 tok/s  (wall 6.5s)
+chars= 24000 prompt_n= 8151 cache_n=   0   27.8s  ->  292.7 tok/s  (wall 27.9s)
+
+
