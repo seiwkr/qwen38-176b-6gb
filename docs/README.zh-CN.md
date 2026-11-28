@@ -93,14 +93,14 @@ cd qwen38-176b-6gb
 
 本项目建立在以下优秀上游开源项目与模型成果之上，不自行制作或重新分发模型权重与推理引擎本体。谨向所有上游作者致以诚挚感谢。
 
-| 项目 / 作者 | 上游提供（直接使用） | 本仓库新增与优化 |
+| 项目 / 作者 / 论文 | 上游提供与参考方法 | 本仓库新增与优化 |
 |---|---|---|
-| **[Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)**（Qwen Team） | 176B 多模态 MoE 基础模型（512 专家、248K 词表） | 不裁剪专家，完整在 6GB 显存下运行 |
-| **[Sync-Strata](https://github.com/hiruhiru2005/sync-strata) / [sync-strata-engine](https://github.com/hiruhiru2005/sync-strata-engine) / [Sync-XS](https://huggingface.co/hiru2005/Sync-XS)**（hiruhiru2005） | Windows CUDA 13 构建、Sync-XS 量化包、API 服务端 | 绕过 8GB 显存门槛、一键 `.bat` 脚本、6GB 优化补丁（[sync_xs_lab_engine.patch](../patches/sync_xs_lab_engine.patch)） |
+| **[Sync-Strata](https://github.com/hiruhiru2005/sync-strata) / [sync-strata-engine](https://github.com/hiruhiru2005/sync-strata-engine) / [Sync-XS](https://huggingface.co/hiru2005/Sync-XS) & [Sync-shared](https://huggingface.co/hiru2005/Sync-shared)**（hiruhiru2005） | **实际下载并使用的量化模型包（Sync-XS / Sync-shared）**、Windows CUDA 13 构建、API 服务端 | 绕过 8GB 显存门槛、一键 `.bat` 脚本、6GB 优化补丁（[sync_xs_lab_engine.patch](../patches/sync_xs_lab_engine.patch)） |
 | **[Strata](https://github.com/Niko1221/Strata)**（Niko1221） | 显存 / 内存 / SSD 三级卸载与 KV 流式传输推理引擎 | 草稿专家卸载至内存、Dense 量化节省约 550 MiB 显存、VMM 草稿头预填充卸载（+146 MiB）、1 槽极限显存回退、两级 DRY 采样器、强化 EOS 防护 |
-| **[llama.cpp](https://github.com/ggml-org/llama.cpp)**（ggml-org） | DRY（Don't Repeat Yourself）采样器算法与提前 EOS 社区诊断（#19513 / #27756） | 参考并移植至 Strata：带最小分隔符的两级 DRY（`scripts/make_dry_breakers.py`）与单反引号/空格 EOS 防护（`scripts/make_eos_guard.py`） |
+| **[Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)**（Qwen Team） | `Sync-XS` 所基于的**原始基础模型**（176B 多模态 MoE、512 专家、248K 词表；本仓库不直接下载原模型，而是通过 `Sync-XS` 间接使用） | 保持完整 512 专家架构的 `Sync-XS` 量化版在 6GB 显存下运行 |
+| **[llama.cpp](https://github.com/ggml-org/llama.cpp)**（ggml-org / p-e-w） | DRY（Don't Repeat Yourself）采样器算法与提前 EOS 社区诊断（#19513 / #27756） | 参考并移植至 Strata：带最小分隔符的两级 DRY（`scripts/make_dry_breakers.py`）与单反引号/空格 EOS 防护（`scripts/make_eos_guard.py`） |
 | **[Unsloth](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF)** | Vision 视觉投影权重 `mmproj-F16.gguf` | `setup.bat` 自动下载与 CPU 版 Vision 集成 |
-| **[alesha-pro](https://huggingface.co/alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF) / [huihui-ai](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated)** | 低失真拒绝方向投影向量（`Huihui-Qwen3.8-Flash-Next-refusal-direction-r.gguf`） | 首次运行 `start.bat uncensored` 时自动下载，并与内置向量按元素 AND 合成（`scripts/make_consensus_cvec.py`） |
+| **[alesha-pro](https://huggingface.co/alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF) / [huihui-ai](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated)** / 论文: [Arditi et al. (2024)](https://arxiv.org/abs/2406.11717), [TIES-Merging (2023)](https://arxiv.org/abs/2306.01708) | 拒绝方向投影（Abliteration）理论、低失真向量（`Huihui-Qwen3.8-Flash-Next-refusal-direction-r.gguf`）及符号一致去噪思路 | 首次运行 `start.bat uncensored` 时自动下载，并与内置向量按元素 AND（符号一致）＋分层置信度加权合成（`scripts/make_consensus_cvec.py`） |
 
 ## 许可证
 - 本仓库内的脚本、配置、文档与补丁采用 [MIT License](../LICENSE)。
