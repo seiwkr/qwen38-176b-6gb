@@ -89,6 +89,17 @@ With Visual Studio 2022 Build Tools (C++) + CUDA 13 Toolkit installed, `build_en
 
 ---
 
+## Known Limitations (1.4-bit Quantization)
+
+- **Thinking OFF is weak on counter-intuitive / trick common-sense reasoning**: Because `Sync-XS` compresses all 512 experts to ~1.4-bit, direct zero-thinking answers easily fall for surface priors.
+  - *Example (Car Wash Test)*: *"I want to wash my car at a gas station 50m away — should I drive or walk?"*
+    - **Thinking OFF (`none`)**: **0/12** — answers *"Walk, 50m is too close to drive"* even with all extra 6GB compression disabled (`-NoDenseQ4K -NoHcQ4 -KvFormat int8 -TailSkip 0`).
+    - **Thinking ON (`low` 512-token budget / `medium` 2048-token budget)**: **4/4 correct** — correctly reasons that the car itself must be brought to the gas station to be washed.
+  - Use **`Thinking = low` (auto 512-token budget)** or **`medium` (default, 2048-token budget)** whenever reasoning accuracy matters.
+- **KV cache quantization**: Default KV format is **`k8v4`** (Key=INT8, Value=Q4_0) to prevent long-context (10K–26K+) repetition loops observed under `q4_0` KV.
+
+---
+
 ## Acknowledgments & Attribution
 
 This project builds on the upstream open-source projects and public models below. Model weights and engine binaries are not authored or redistributed here — heartfelt thanks to all upstream contributors.

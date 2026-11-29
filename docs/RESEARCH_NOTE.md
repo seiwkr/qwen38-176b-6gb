@@ -962,3 +962,21 @@ flowchart TD
 - **① 64K モードの KV ストリーミング化（`scripts/start_sync_xs_fast.ps1`）**: `MaxContext >= 65536` で `--kv-resident 20480`（KV VRAM を ~0.15 GiB に固定）を既定 ON 化。同条件での GPU エキスパートキャッシュが **144 → 576 枠（4 倍）** へ増加。
 - **② エンジンパッチ：`--kv-resident` 下での `VRAM pressure` 有効化（`patches/sync_xs_lab_engine.patch`、`src/program/generate.cpp`）**: 従来 `VRAM pressure` は `--kv-grow`（elastic K/V）専用だったが、`--kv-resident` 時も `ExpertCache` を CUDA VMM で確保して `kvg.vpr_only` モードで動的解放・再取得（`floor 128`, `vpr cap 384`）が動作するよう拡張。64K KV ストリーミング＋`VRAM pressure: on` の同時稼働を実機確認（精度無劣化、平均 43.2 tok/s）。
 - **③ 中間層 `Q3_K` 実験（`scripts/build_dense_q4k_bf16.py --mid-q3k 8-39`）**: Attn/SSM の層 8〜39 のみ RMSE `Q3_K` 化し、追加 **−175.4 MiB VRAM**（キャッシュ 768 枠・コード 62.7 tok/s）を確認したが、7 問スイートが **4/7**（論理・3バグ修正・長文ターン2 が FAIL）へ明確に劣化したため **不採用**（実験オプションのみ保持、既定は `dense_nq_q4k` 維持）。
+
+---
+
+### 9-56. 長文ループ対策（KV `k8v4` 化）・レベル別思考予算・BF16 直接 160E 高ビット版の再検証（2026-11-29）
+- **① 長文コンテキスト（10K〜26K）反復ループ 2×2 要因実験（`scripts/bench_longctx_loop.py`、`results/longctx_loop_{q4_0,k8v4}.json`）**:
+  - 131K コンテキスト（`--kv-resident 20480`）で Instruct 3 問＋Thinking 3 問の計 6 問を比較：
+    - **`--kv q4_0`（従来既定）**: 現行サンプリング・公式サンプリングとも **4/6**（コード反復ループ、ハイフン挿入崩壊、上限暴走が発生）。
+    - **`--kv k8v4`（Key=INT8 / Value=Q4_0）**: 現行・公式とも **6/6 全問正常終了・ループ 0/6・崩壊 0/6**。VRAM 増はわずか **~70 MiB**（GPU キャッシュ 480 → 432 枠）、デコード速度はむしろ **32.8 → 38.7 tok/s（+18%）** へ向上。
+  - **採用判断**: `scripts/start_sync_xs_fast.ps1` の既定を `-KvFormat k8v4` に変更。
+- **② 洗車テスト（Car Wash Test）による Thinking ON/OFF・ペナルティ・思考予算の切り分け（`scripts/patch_serve.py`、`scripts/start_sync_xs_fast.ps1`）**:
+  - **モデルの限界（具体例）**: プロンプト「*洗車したい、ガソリンスタンドまで５０ｍ何だけど車で行ったほうがいいかな、歩いていったほうがいいかな*」に対し、**Thinking OFF（`reasoning_effort="none"`）では追加圧縮を全解除した Sync-XS 最高精度天井（`-NoDenseQ4K -NoHcQ4 -KvFormat int8 -TailSkip 0 -SpecRank 0`, `STRATA_LENIENT_M=1`, 制御ベクトルなし）でも 0/2 誤答**（通常構成込みで 0/12、「50mなら歩くべき」「セルフ洗車なら歩いて可」等と直感の先入観に引っ張られ破綻）。これは 1.4-bit 極限量子化＋Thinking OFF（1 トークン目からの即答）の構造的限界。
+  - 一方、**Thinking ON（`low` 512 予算 / `medium` 2048 予算）** にすると「洗車する車をガソリンスタンドに運ぶ必要があるため車で行くべき」と **4/4 全勝**（追加推論 3 問も 3/3 全勝）。
+  - Instruct の `presence_penalty=1.5` と `STRATA_DRY_MULT=1.5` の重複で日本語の語彙枯渇・記号連打崩壊（`／自自／自…／机／机…`）が発生することを確認し、`presence_penalty=0.5`・`STRATA_DRY_MULT=0.8` へ緩和。
+  - `scripts/patch_serve.py` に **`reasoning_effort` 別自動思考予算（`low=512 / medium=2048 / high=4096 / xhigh=8192`）** を実装し、`start_sync_xs_fast.ps1` を `TailSkip=4, SpecRank=3, STRATA_LENIENT_M=3/0.25, KvFormat=k8v4, Thinking=medium` に更新。
+- **③ BF16 からの新・160E 高ビット版（`Q4_K` gate/up + `IQ4_NL` down、4.50 bpw、フル PLE）の再検証（`scripts/collect_160e_profile.py`、`scripts/build_160e_q4k_iq4nl.py`）**:
+  - 過去の 160E 失敗要因（0-PLE・1.7-bit のまま・英語偏重）をすべて解消するため、日本語・英語・常識・コード 18 問の実測ルーティング（254 万ヒット）＋上流プロファイルを合成して上位 160E を選定（実測ヒットカバー率 **64.7%**、最小層 **46.9%**）し、`models_orig` BF16 から直接 4.5-bit 量子化（19.78 GiB、L0 `IQ4_NL` コサイン **0.996974**、フル PLE 維持）して実測。
+  - **結果**: 洗車テスト **Thinking OFF 0/4（2/4 上限暴走）・Thinking LOW 0/4（日本語・常識とも崩壊）**、`strawberry` 誤答、速度 **14〜21 tok/s** と、精度・速度の両面で現行 `Sync-XS`（512E / 1.4-bit）に完敗。
+  - **結論（完全棄却）**: 512 個の直交エキスパートから無学習で 69% を削除するダメージは 1.4-bit 量子化よりはるかに大きく、4.5-bit 化しても回復しない。6GB VRAM + 32GB RAM では **512E 全保持の `Sync-XS` + `k8v4` + `Thinking=low/medium`** がパレート最適と確定（一時パック `sync-160e-q4k` 削除済み）。

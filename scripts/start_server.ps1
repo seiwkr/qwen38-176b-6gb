@@ -11,6 +11,8 @@ param(
     [string]$Profile = '',
     [switch]$Background,
     [switch]$Uncensored,
+    [ValidateSet('', 'none', 'low', 'medium', 'high')]
+    [string]$Thinking = '',
     [int]$ReadyTimeoutSec = 300
 )
 
@@ -96,6 +98,7 @@ switch ($Action) {
             }
             if ($FastPrefill) { $fgParams['FastPrefill'] = $true }
             if ($Uncensored) { $fgParams['Uncensored'] = $true }
+            if ($Thinking) { $fgParams['Thinking'] = $Thinking }
             if ($Profile) { $fgParams['Profile'] = $Profile }
             try {
                 & $StartScript @fgParams
@@ -122,6 +125,7 @@ switch ($Action) {
         )
         if ($FastPrefill) { $argList += '-FastPrefill' }
         if ($Uncensored) { $argList += '-Uncensored' }
+        if ($Thinking) { $argList += @('-Thinking', $Thinking) }
         if ($Profile) { $argList += @('-Profile', $Profile) }
 
         $proc = Start-Process -FilePath $shell -ArgumentList $argList -WindowStyle Hidden `

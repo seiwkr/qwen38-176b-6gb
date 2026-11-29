@@ -5,8 +5,8 @@ Applies only our targeted delta (no redistribution of upstream server.py):
      and <think> wrap-up instead of empty reply on reasoning loop).
   2. Multi-turn identical tool-call loop breaker (_break_repeated_tool_loop).
   3. Zero-VRAM local conversation memory hook (_apply_local_memory -> scripts/local_memory.py).
-  4. Quality-first qwen4exp sampling defaults (T=0.6, top_p=0.95, presence_penalty=0.0,
-     repetition_penalty=1.05, penalty_last_n=256) and Web UI default thinking="none".
+  4. Sampling defaults for qwen4exp (Thinking: T=0.6, top_p=0.95, top_k=20; Instruct: official
+     T=0.7, top_p=0.8, top_k=20, presence_penalty=1.5; no repetition_penalty) and Web UI default thinking="none".
 """
 from __future__ import annotations
 
@@ -179,7 +179,52 @@ def patch_server_py(path: Path) -> int:
     )
     changed += int(ok)
 
-    # 1c. Extend loop check to answering phase + wrap reasoning loops
+    # 1c. Per-effort thinking budget (low=512, medium=2048, high=4096, xhigh=8192)
+    src, ok = _replace_once(
+        src,
+        "        messages = self._break_repeated_tool_loop(messages)\n"
+        "        messages = self._apply_local_memory(messages)\n"
+        "        fetched = self._note_unreadable_tool_images(messages, cancel)",
+        "        self.embeddings.effort = (kwargs or {}).get(\"reasoning_effort\")\n"
+        "        messages = self._break_repeated_tool_loop(messages)\n"
+        "        messages = self._apply_local_memory(messages)\n"
+        "        fetched = self._note_unreadable_tool_images(messages, cancel)",
+        "prepare effort capture",
+        marker="self.embeddings.effort =",
+    )
+    changed += int(ok)
+
+    new_budget = (
+        '        value = (req or {}).get("reasoning_budget_tokens") if isinstance(req, dict) else None\n'
+        '        if value is None:\n'
+        '            r = req if isinstance(req, dict) else {}\n'
+        '            eff = (r.get("reasoning_effort")\n'
+        '                   or ((r.get("reasoning") or {}).get("effort") if isinstance(r.get("reasoning"), dict) else None)\n'
+        '                   or ((r.get("chat_template_kwargs") or {}).get("reasoning_effort") if isinstance(r.get("chat_template_kwargs"), dict) else None)\n'
+        '                   or getattr(self.embeddings, "effort", None)\n'
+        '                   or self.effort_default() or "")\n'
+        '            eff = str(eff).lower()\n'
+        '            value = {"low": 512, "medium": 2048, "high": 4096, "xhigh": 8192}.get(eff, self.reasoning_budget_tokens)'
+    )
+    old_budget_v1 = (
+        '        value = (req or {}).get("reasoning_budget_tokens") if isinstance(req, dict) else None\n'
+        '        if value is None:\n'
+        '            eff = str(getattr(self.embeddings, "effort", "") or "").lower()\n'
+        '            value = {"low": 512, "medium": 2048, "high": 4096, "xhigh": 8192}.get(eff, self.reasoning_budget_tokens)'
+    )
+    old_budget_up = (
+        '        value = (req or {}).get("reasoning_budget_tokens") if isinstance(req, dict) else None\n'
+        '        if value is None:\n'
+        '            value = self.reasoning_budget_tokens'
+    )
+    if 'r.get("reasoning_effort")' not in src:
+        for old_b, lbl in ((old_budget_v1, "per-effort reasoning_budget (v2 from v1)"), (old_budget_up, "per-effort reasoning_budget (v2 from upstream)")):
+            if old_b in src:
+                src, ok = _replace_once(src, old_b, new_budget, lbl)
+                changed += int(ok)
+                break
+
+    # 1d. Extend loop check to answering phase + wrap reasoning loops
     src, ok = _replace_once(
         src,
         "        recovery_count, reasoning_text, repeat_coverage = 0, \"\", 0.0\n"
@@ -262,19 +307,48 @@ def patch_server_py(path: Path) -> int:
     )
     changed += int(ok)
 
-    # 4a. Quality-first sampling defaults for qwen4exp
-    src, ok = _replace_once(
-        src,
-        """    # Qwen3.8-Flash-Next (and Gyro, the same base model)
-    "qwen4exp": {"thinking": {"temperature": 1.0, "top_p": 0.95, "top_k": 20},
-                 "instruct": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5}},""",
-        """    # Qwen3.8-Flash-Next (and Gyro, the same base model)
-    "qwen4exp": {"thinking": {"temperature": 0.6, "top_p": 0.95, "top_k": 20},
-                 "instruct": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "presence_penalty": 0.0,
-                              "repetition_penalty": 1.05, "penalty_last_n": 256}},""",
-        "qwen4exp sampling defaults",
+    # 4a. Sampling defaults for qwen4exp (upgrade from upstream or v1/v2 patch):
+    #     Thinking: T=0.6, top_p=0.95, top_k=20 (stable on 1.4-bit quant with k8v4 KV)
+    #     Instruct: official card (T=0.7, top_p=0.8, top_k=20, presence_penalty=1.5, no repetition_penalty)
+    new_qwen4 = (
+        '    # Qwen3.8-Flash-Next (and Gyro, the same base model)\n'
+        '    "qwen4exp": {"thinking": {"temperature": 0.6, "top_p": 0.95, "top_k": 20},\n'
+        '                 "instruct": {"temperature": 0.7, "top_p": 0.85, "top_k": 20, "presence_penalty": 0.5}},'
     )
-    changed += int(ok)
+    old_qwen4_v3 = (
+        '    # Qwen3.8-Flash-Next (and Gyro, the same base model)\n'
+        '    "qwen4exp": {"thinking": {"temperature": 0.6, "top_p": 0.95, "top_k": 20},\n'
+        '                 "instruct": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5}},'
+    )
+    old_qwen4_upstream = (
+        '    # Qwen3.8-Flash-Next (and Gyro, the same base model)\n'
+        '    "qwen4exp": {"thinking": {"temperature": 1.0, "top_p": 0.95, "top_k": 20},\n'
+        '                 "instruct": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5}},'
+    )
+    old_qwen4_v1 = (
+        '    # Qwen3.8-Flash-Next (and Gyro, the same base model)\n'
+        '    "qwen4exp": {"thinking": {"temperature": 0.6, "top_p": 0.95, "top_k": 20},\n'
+        '                 "instruct": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "presence_penalty": 0.0,\n'
+        '                              "repetition_penalty": 1.05, "penalty_last_n": 256}},'
+    )
+    old_qwen4_v2 = (
+        '    # Qwen3.8-Flash-Next (and Gyro, the same base model)\n'
+        '    "qwen4exp": {"thinking": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "presence_penalty": 0.3,\n'
+        '                              "repetition_penalty": 1.05, "penalty_last_n": 256},\n'
+        '                 "instruct": {"temperature": 0.7, "top_p": 0.9, "top_k": 20, "presence_penalty": 0.4,\n'
+        '                              "repetition_penalty": 1.08, "penalty_last_n": 256}},'
+    )
+    if new_qwen4 not in src:
+        for old_cand, label in (
+            (old_qwen4_v3, "qwen4exp sampling defaults (v4 from v3)"),
+            (old_qwen4_v2, "qwen4exp sampling defaults (v4 from v2)"),
+            (old_qwen4_v1, "qwen4exp sampling defaults (v4 from v1)"),
+            (old_qwen4_upstream, "qwen4exp sampling defaults (v4 from upstream)"),
+        ):
+            if old_cand in src:
+                src, ok = _replace_once(src, old_cand, new_qwen4, label)
+                changed += int(ok)
+                break
 
     if changed:
         path.write_text(src, encoding="utf-8")
@@ -285,12 +359,17 @@ def patch_app_js(path: Path) -> int:
     if not path.exists():
         return 0
     src = path.read_text(encoding="utf-8")
-    src, ok = _replace_once(
-        src,
-        'const DEFAULTS = {thinking: "high", temperature: 1.0, top_p: 0.95, top_k: 20, max: "", seed: "", show: true,',
+    new_def = 'const DEFAULTS = {thinking: "medium", temperature: 0.6, top_p: 0.95, top_k: 20, max: "", seed: "", show: true,'
+    if new_def in src:
+        return 0
+    ok = False
+    for old_def in (
         'const DEFAULTS = {thinking: "none", temperature: 0.7, top_p: 0.8, top_k: 20, max: "", seed: "", show: true,',
-        "app.js default thinking=none",
-    )
+        'const DEFAULTS = {thinking: "high", temperature: 1.0, top_p: 0.95, top_k: 20, max: "", seed: "", show: true,',
+    ):
+        if old_def in src:
+            src, ok = _replace_once(src, old_def, new_def, "app.js default thinking=medium")
+            break
     if ok:
         path.write_text(src, encoding="utf-8")
     return int(ok)

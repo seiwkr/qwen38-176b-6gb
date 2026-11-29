@@ -62,3 +62,4 @@ data/HumanEval.jsonl.gz
 *.sqlite
 *.sqlite3
 start - my.bat
+GIT_WORKFLOW_LOCAL.md

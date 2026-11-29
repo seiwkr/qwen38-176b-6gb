@@ -8,7 +8,7 @@ param(
     [ValidateRange(0, 9)]
     [int]$TailSkip = 4,
     [ValidateRange(0, 9)]
-    [int]$SpecRank = 2,
+    [int]$SpecRank = 3,
     [double]$MinP = 0.7,
     [ValidateRange(0, 16)]
     [int]$LookupMaxT = 0,
@@ -16,6 +16,8 @@ param(
     [int]$LookupChain = -1,
     [ValidateSet(8192, 16384, 32768, 65536, 131072, 262144)]
     [int]$MaxContext = 65536,
+    [ValidateSet('q4_0', 'k8v4', 'int8')]
+    [string]$KvFormat = 'k8v4',
     [int]$Port = 8080,
     [int]$ResidentBudgetGiB = 0,
     [switch]$SkipRamSqueeze,
@@ -33,10 +35,13 @@ param(
     [switch]$NoSpec,
     [switch]$NoEosGuard,
     [switch]$NoEosBias,
-    [switch]$Uncensored
+    [switch]$Uncensored,
+    [ValidateSet('', 'none', 'low', 'medium', 'high')]
+    [string]$Thinking = ''
 )
 if (-not $PleIo -and $env:PLE_IO) { $PleIo = $env:PLE_IO }
 if (-not $FastPrefill -and $env:FASTPREFILL -eq '1') { $FastPrefill = $true }
+if (-not $Thinking -and $env:STRATA_THINKING) { $Thinking = $env:STRATA_THINKING.ToLowerInvariant() }
 
 # Auto-detect GPU VRAM and System RAM so 6GB/32GB as well as 8GB-24GB+ VRAM / 16GB-64GB+ RAM PCs work out of the box.
 $TotalRamGiB = 32
@@ -186,7 +191,7 @@ if use_patched:
         extra_env['STRATA_MTP_EXPERTS_HOST'] = '1'
 cfg_path, log_path = build_config(
     port=$Port, use_mtp=use_patched, dflash2_pack='', expert_cache='$ExpertCache', vram_reserve_mib=$VramReserveMiB,
-    max_context=$MaxContext, kv_format='q4_0', prefill_chunk='256', suffix_draft=2,
+    max_context=$MaxContext, kv_format='$KvFormat', prefill_chunk='256', suffix_draft=2,
     resident_budget_gib=$ResidentBudgetGiB, pool_cores='', tail_skip_default=$TailSkip,
     buffered_file_tier=True, no_hc_q8=False,
     extra_env=extra_env,
@@ -206,9 +211,12 @@ if '$Uncensored' == 'True' and not os.environ.get('STRATA_CVEC_MAX_GEN'):
 if use_patched:
     cfg['exe'] = r'$FastExe'
     cfg['lib_dirs'] = [r'$Lab\engine_patched\bin', r'$Lab\engine\bin']
-cfg['reasoning_effort'] = 'none'
-cfg['reasoning_budget_tokens'] = 768
+cfg['reasoning_effort'] = 'medium'
+cfg['reasoning_budget_tokens'] = 2048
 cfg['reasoning_loop_recovery'] = 'stop'
+if '$Thinking':
+    cfg['reasoning_effort'] = '$Thinking'
+    print('Thinking default (reasoning_effort):', '$Thinking')
 dense_q4k = os.environ.get('STRATA_QL_DENSE_NQ') or r'$Lab\dense_nq_q4k'
 has_dense_q4k = os.path.exists(os.path.join(dense_q4k, 'dense_nq.txt')) and '$NoDenseQ4K' != 'True'
 if has_dense_q4k:
@@ -288,15 +296,15 @@ print('Engine log:', log_path)
 "@
 
 $env:PYTHONPATH = $ServeRoot
-if (-not $NoEosBias) { $env:STRATA_EOS_BIAS = "-0.8" }
-# Lenient verification (RESEARCH_NOTE 9-12/9-15): accept a draft within the target's top-3 and 0.2 of its probability. Override with env STRATA_LENIENT_M=1 (strict).
+if (-not $NoEosBias -and -not $env:STRATA_EOS_BIAS) { $env:STRATA_EOS_BIAS = "-0.3" }
+# Fast + accurate verification (STRATA_LENIENT_M=3, TAU=0.25): maintains ~40 tok/s with k8v4 KV.
 if (-not $env:STRATA_LENIENT_M) { $env:STRATA_LENIENT_M = "3" }
-if (-not $env:STRATA_LENIENT_TAU) { $env:STRATA_LENIENT_TAU = "0.2" }   # soft EOS bias on top of the engine EOS guard (STRATA_EOS_GUARD): RESEARCH_NOTE 9-5/9-7
+if (-not $env:STRATA_LENIENT_TAU) { $env:STRATA_LENIENT_TAU = "0.25" }
 # DRY (Don't Repeat Yourself) sampler with Japanese/Markdown sequence breakers (prompt copying untouched).
 if (-not $env:STRATA_DRY_BREAKERS -and (Test-Path -LiteralPath $DryBreakersBin)) { $env:STRATA_DRY_BREAKERS = $DryBreakersBin }
-if (-not $env:STRATA_DRY_MULT) { $env:STRATA_DRY_MULT = "1.2" }
+if (-not $env:STRATA_DRY_MULT) { $env:STRATA_DRY_MULT = "0.8" }
 if (-not $env:STRATA_DRY_BASE) { $env:STRATA_DRY_BASE = "1.75" }
-if (-not $env:STRATA_DRY_ALLOW) { $env:STRATA_DRY_ALLOW = "4" }
+if (-not $env:STRATA_DRY_ALLOW) { $env:STRATA_DRY_ALLOW = "3" }
 if (-not $env:STRATA_DRY_LAST_N) { $env:STRATA_DRY_LAST_N = "1024" }
 $BindHost = if ($env:STRATA_HOST) { $env:STRATA_HOST } else { "127.0.0.1" }
 $SrvArgs = @("-m", "serve.server", "--engine", "strata", "--config", $CfgPath, "--port", "$Port", "--host", $BindHost)
