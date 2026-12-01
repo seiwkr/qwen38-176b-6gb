@@ -94,8 +94,9 @@ With Visual Studio 2022 Build Tools (C++) + CUDA 13 Toolkit installed, `build_en
 - **Thinking OFF is weak on counter-intuitive / trick common-sense reasoning**: Because `Sync-XS` compresses all 512 experts to ~1.4-bit, direct zero-thinking answers easily fall for surface priors.
   - *Example (Car Wash Test)*: *"I want to wash my car at a gas station 50m away — should I drive or walk?"*
     - **Thinking OFF (`none`)**: **0/12** — answers *"Walk, 50m is too close to drive"* even with all extra 6GB compression disabled (`-NoDenseQ4K -NoHcQ4 -KvFormat int8 -TailSkip 0`).
-    - **Thinking ON (`low` 512-token budget / `medium` 2048-token budget)**: **4/4 correct** — correctly reasons that the car itself must be brought to the gas station to be washed.
+    - **Thinking ON (`low` 512-token budget / `medium` 2048-token budget)**: **mostly correct (3/4 in one run, ~6/6 in another; small n)** — reasons that the car itself must be brought to the gas station to be washed.
   - Use **`Thinking = low` (auto 512-token budget)** or **`medium` (default, 2048-token budget)** whenever reasoning accuracy matters.
+- **Code generation without a system prompt can be unstable**: In the "write `is_prime(n)`" probe (Thinking none/low, T=0, loosely auto-graded, n=12), 10/12 outputs contained at least one correct function, but 5/12 hit the token limit or repeated. Cause is mainly the TailSkip keep-count (`R`, default 4); a larger `R` (e.g. R7/SpecRank 4) cuts runaway roughly in half in the research runs but has not been validated on the car-wash test, the 7-question suite, or HumanEval, so the default is unchanged. See `docs/RESEARCH_NOTE.md` §9-57 onward.
 - **KV cache quantization**: Default KV format is **`k8v4`** (Key=INT8, Value=Q4_0) to prevent long-context (10K–26K+) repetition loops observed under `q4_0` KV.
 
 ---
