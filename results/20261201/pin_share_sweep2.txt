@@ -1,0 +1,14 @@
+[p1-b9] budget 9 freeRAM 13881MB : gen 37.7 t/s(e2e) | decode 46.9 t/s tok/win 1.94 ms/win 41.5 reach 17.9 host 17.1 cpu 11.8 stage 3.1 draft 4.5 | per layer cpu 1.73 vram 5.11 pcie 2.32 | lag cpu/pcie ('8.91', '13.74') | rxpci avg 5055 max 10230
+resident 9.00 GiB, pinned 9.00 GiB
+[p2-b18] budget 18 freeRAM 5102MB : gen 36.0 t/s(e2e) | decode 44.4 t/s tok/win 1.93 ms/win 43.4 reach 19.2 host 17.8 cpu 11.6 stage 4.0 draft 4.5 | per layer cpu 1.51 vram 5.27 pcie 2.53 | lag cpu/pcie ('12.60', '16.03') | rxpci avg 6033 max 10657
+resident 18.00 GiB, pinned 13.00 GiB
+[p3-b18-share1] budget 18 freeRAM 5049MB : gen 35.9 t/s(e2e) | decode 44.2 t/s tok/win 1.92 ms/win 43.5 reach 24.8 host 12.3 cpu 8.2 stage 2.2 draft 4.5 | per layer cpu 0.82 vram 5.30 pcie 3.30 | lag cpu/pcie ('5.20', '16.91') | rxpci avg 7035 max 10878
+resident 18.00 GiB, pinned 13.00 GiB
+[p4-b9] budget 9 freeRAM 14241MB : gen 37.9 t/s(e2e) | decode 48.0 t/s tok/win 1.99 ms/win 41.5 reach 17.2 host 17.8 cpu 13.6 stage 2.0 draft 4.6 | per layer cpu 1.85 vram 5.24 pcie 2.20 | lag cpu/pcie ('21.86', '13.58') | rxpci avg 5051 max 10679
+resident 9.00 GiB, pinned 9.00 GiB
+[p5-b18] budget 18 freeRAM 5082MB : gen 38.1 t/s(e2e) | decode 48.4 t/s tok/win 1.97 ms/win 40.7 reach 17.0 host 17.2 cpu 12.9 stage 2.1 draft 4.4 | per layer cpu 1.88 vram 5.17 pcie 2.28 | lag cpu/pcie ('17.74', '15.20') | rxpci avg 5680 max 10836
+resident 18.00 GiB, pinned 13.00 GiB
+[p6-b18-share1] budget 18 freeRAM 5016MB : gen 35.8 t/s(e2e) | decode 44.9 t/s tok/win 1.91 ms/win 42.6 reach 24.7 host 11.5 cpu 8.5 stage 1.0 draft 4.4 | per layer cpu 0.78 vram 5.22 pcie 3.23 | lag cpu/pcie ('5.00', '16.34') | rxpci avg 7214 max 11711
+resident 18.00 GiB, pinned 13.00 GiB
+[p7-b18-share.6] budget 18 freeRAM 5056MB : gen 40.1 t/s(e2e) | decode 51.4 t/s tok/win 2.07 ms/win 40.4 reach 14.2 host 19.6 cpu 16.0 stage 1.1 draft 4.7 | per layer cpu 2.57 vram 5.39 pcie 1.70 | lag cpu/pcie ('14.32', '11.06') | rxpci avg 4998 max 8931
+resident 18.00 GiB, pinned 13.00 GiB

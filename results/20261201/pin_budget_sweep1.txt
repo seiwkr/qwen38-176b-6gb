@@ -1,0 +1,8 @@
+[r1-b9] budget 9 freeRAM 14046MB : gen 38.5 t/s(e2e) | decode 48.0 t/s tok/win 1.97 ms/win 41.1 reach 17.8 host 16.9 cpu 12.8 stage 1.9 draft 4.5 | per layer cpu 1.78 vram 5.18 pcie 2.33 | lag cpu/pcie ('9.22', '12.48') | rxpci avg 6790 max 11738
+resident 9.00 GiB, pinned 9.00 GiB
+[r2-b14] budget 14 freeRAM 9204MB : gen 37.9 t/s(e2e) | decode 47.8 t/s tok/win 1.95 ms/win 40.9 reach 17.3 host 17.1 cpu 12.6 stage 2.1 draft 4.5 | per layer cpu 1.87 vram 5.17 pcie 2.27 | lag cpu/pcie ('10.01', '12.93') | rxpci avg 5658 max 10581
+resident 14.00 GiB, pinned 11.00 GiB
+[r3-b18] budget 18 freeRAM 5158MB : gen 41.8 t/s(e2e) | decode 52.6 t/s tok/win 1.95 ms/win 37.2 reach 16.4 host 14.3 cpu 11.8 stage 0.2 draft 4.5 | per layer cpu 1.90 vram 5.15 pcie 2.14 | lag cpu/pcie ('9.99', '15.01') | rxpci avg 5775 max 9278
+resident 18.00 GiB, pinned 13.00 GiB
+[r4-b9] budget 9 freeRAM 13955MB : gen 36.5 t/s(e2e) | decode 45.2 t/s tok/win 1.99 ms/win 44.1 reach 18.1 host 19.5 cpu 14.6 stage 2.7 draft 4.5 | per layer cpu 1.77 vram 5.16 pcie 2.39 | lag cpu/pcie ('15.97', '13.60') | rxpci avg 5363 max 10106
+resident 9.00 GiB, pinned 9.00 GiB

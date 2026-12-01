@@ -1,14 +1,18 @@
 def parse_trade_log(lines: list[str]) -> dict[str, float]:
     totals = {}
     for line in lines:
-        if not line.strip() or line.startswith('#'):
+        if not line.strip() or line.strip().startswith('#'):
             continue
-        ticker, side, qty, price = line.split(',')
+        parts = line.split(',')
+        if len(parts) != 4:
+            continue
+        ticker, side, qty, price = [p.strip() for p in parts]
         amount = int(qty) * float(price)
         if side == 'BUY':
-            totals[ticker] = totals.get(ticker, 0.0) - amount
+            amount = -amount
         elif side == 'SELL':
-            totals[ticker] = totals.get(ticker, 0.0) + amount
+            pass
+        totals[ticker] = totals.get(ticker, 0.0) + amount
     return totals
 
 

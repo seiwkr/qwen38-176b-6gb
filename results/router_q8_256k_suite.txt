@@ -1,0 +1,38 @@
+=== SUITE (router_q8_256k, 4 runs) ===
+{"tag": "router_q8_256k", "run": 0, "passed": "6/7", "avg": 47.42, "code": 63.0, "tasks": {"jp_fact_json": [true, 29.6], "jp_keigo": [true, 47.5], "jp_logic_puzzle": [false, 49.2], "jp_math_reasoning": [true, 52.2], "code_bugfix_3bugs": [true, 63.0], "ctx_cache_turn1_cold": [true, 57.7], "ctx_cache_turn2_warm": [true, 48.3]}}
+{"tag": "router_q8_256k", "run": 1, "passed": "7/7", "avg": 52.97, "code": 59.7, "tasks": {"jp_fact_json": [true, 41.2], "jp_keigo": [true, 52.6], "jp_logic_puzzle": [true, 55.1], "jp_math_reasoning": [true, 56.4], "code_bugfix_3bugs": [true, 59.7], "ctx_cache_turn1_cold": [true, 58.6], "ctx_cache_turn2_warm": [true, 53.9]}}
+
+Traceback (most recent call last):
+  File "<repo>\scripts\run_suite_p1024.py", line 4, in <module>
+    r = b.run_suite(port=8080, puzzle_max_tokens=1024, puzzle_prompt="v2", ctx_max_tokens=320)
+  File "<repo>\scripts\bench_jp_logic_suite.py", line 307, in run_suite
+    r6_t1 = chat_call(port, [sys_msg, q1], max_tokens=ctx_max_tokens, extra_payload=ep)
+  File "<repo>\scripts\bench_jp_logic_suite.py", line 102, in chat_call
+    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 519, in open
+    response = self._open(req, data)
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 1352, in do_open
+    r = h.getresponse()
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\http\client.py", line 279, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+TimeoutError: timed out
+
+=== PREFILL PROBE ===
+chars=  4000 prompt_n= 1469 cache_n=   0   11.2s  ->  131.4 tok/s  (wall 36.1s)
+chars= 24000 prompt_n= 8151 cache_n=   0   62.6s  ->  130.2 tok/s  (wall 92.6s)
+
+

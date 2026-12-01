@@ -1,0 +1,28 @@
+=== SUITE (hcq4_256k_res128, 4 runs) ===
+
+Traceback (most recent call last):
+  File "<repo>\scripts\run_suite_p1024.py", line 4, in <module>
+    r = b.run_suite(port=8080, puzzle_max_tokens=1024, puzzle_prompt="v2", ctx_max_tokens=320)
+  File "<repo>\scripts\bench_jp_logic_suite.py", line 153, in run_suite
+    r1 = chat_call(
+  File "<repo>\scripts\bench_jp_logic_suite.py", line 102, in chat_call
+    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 525, in open
+    response = meth(req, response)
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 634, in http_response
+    response = self.parent.error(
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 563, in error
+    return self._call_chain(*args)
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+  File "C:\Users\seiwk\AppData\Local\Programs\Python\Python310\lib\urllib\request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable
+
+=== PREFILL PROBE ===
+chars=  4000 prompt_n= 1469 cache_n=   0   48.9s  ->   30.0 tok/s  (wall 73.8s)
+chars= 24000 prompt_n= 8151 cache_n=   0  223.1s  ->   36.5 tok/s  (wall 223.6s)
+
+
